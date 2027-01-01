@@ -1,6 +1,19 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ── Environment & credentials ───────────────────────────
+# Every env file (MongoDB URI, Auth secret, Cloudinary keys, admin password)
+# stays local; only the placeholder template is committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+credentials*.json
+service-account*.json
 
-# dependencies
+# ── Dependencies ────────────────────────────────────────
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +23,61 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# ── Next.js builds & caches ─────────────────────────────
+# Default output plus the isolated build folders used by the tests and
+# measurements (.next-e2e, .next-perf, .next-review, …).
 /.next/
+/.next-*/
 /out/
+/build/
+/dist/
+.turbo/
+.vercel/
+.swc/
+*.tsbuildinfo
+next-env.d.ts
 
-# production
-/build
+# ── Tests & measurements (generated output) ─────────────
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/tests/e2e/output/
+/tests/e2e/fixtures
+/tests/perf/output/
+/tests/cloudinary/last-run.json
+*.trace.zip
 
-# misc
-.DS_Store
-*.pem
+# ── Local development data ──────────────────────────────
+# Local MongoDB storage, development uploads (Cloudinary is used in
+# production) and JSON backups written by the seed / cleanup scripts.
+/.local-db/
+/public/uploads/
+/.backups/
+*.dump
+*.bson
+*.archive
+/tmp/
+/temp/
+*.tmp
 
-# debug
+# ── Logs & debug ────────────────────────────────────────
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+report.[0-9]*.json
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ── OS & editors ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

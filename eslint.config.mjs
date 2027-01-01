@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Isolated build folders for the e2e tests and design review, and local backups.
+    ".next-e2e/**",
+    ".next-review/**",
+    ".next-perf/**",
+    ".backups/**",
   ]),
 ]);
 
