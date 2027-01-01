@@ -24,6 +24,34 @@ export default async function HomePage() {
         drawing={settings.heroDrawing}
       />
 
+      {/* About */}
+      <section className="frame mt-20 md:mt-36" aria-labelledby="about">
+        <LabelRow left={<span id="about">About</span>} right={profile.location} />
+        <div className="grid-12 mt-5 gap-y-8 md:mt-8 md:gap-y-10">
+          {profile.portrait && (
+            <Reveal className="col-span-12 sm:col-span-8 md:col-span-5">
+              <div className="relative aspect-[4/5] overflow-hidden bg-soft">
+                <Img
+                  src={profile.portrait.url}
+                  alt={profile.name}
+                  fill
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className="object-cover grayscale"
+                />
+              </div>
+            </Reveal>
+          )}
+          <Reveal className="col-span-12 flex flex-col justify-end md:col-span-6 md:col-start-7" delay={0.1}>
+            <p className="lead max-w-[30ch]">{profile.intro}</p>
+            <div className="mt-7 md:mt-10">
+              <ArrowLink href="/about" className="text-[15px] md:text-[14px]">
+                More about me
+              </ArrowLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Selected work: one chapter per project. */}
       {total > 0 && (
         <section id="work" tabIndex={-1} aria-labelledby="work-title" className="scroll-mt-4 pt-20 outline-none md:pt-36">
@@ -55,34 +83,6 @@ export default async function HomePage() {
 
       {/* Films: hidden entirely until at least one is published and ready. */}
       {films.length > 0 && <FilmShowcase films={films} />}
-
-      {/* About */}
-      <section className="frame mt-24 md:mt-48" aria-labelledby="about">
-        <LabelRow left={<span id="about">About</span>} right={profile.location} />
-        <div className="grid-12 mt-5 gap-y-8 md:mt-8 md:gap-y-10">
-          {profile.portrait && (
-            <Reveal className="col-span-12 sm:col-span-8 md:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden bg-soft">
-                <Img
-                  src={profile.portrait.url}
-                  alt={profile.name}
-                  fill
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                  className="object-cover grayscale"
-                />
-              </div>
-            </Reveal>
-          )}
-          <Reveal className="col-span-12 flex flex-col justify-end md:col-span-6 md:col-start-7" delay={0.1}>
-            <p className="lead max-w-[30ch]">{profile.intro}</p>
-            <div className="mt-7 md:mt-10">
-              <ArrowLink href="/about" className="text-[15px] md:text-[14px]">
-                More about me
-              </ArrowLink>
-            </div>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }
