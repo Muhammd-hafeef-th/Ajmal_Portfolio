@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ArrowUpRight } from "@/components/site/icons";
 import { useRef, useState, useTransition, type CSSProperties } from "react";
 import { Img } from "@/components/ui/img";
 import { saveShowcase } from "@/actions/site";
@@ -194,7 +195,7 @@ function FocalPreview({
           <span className="block truncate text-ink">{caption.title}</span>
           <span className="block truncate text-mute">{caption.meta}</span>
         </span>
-        <span aria-hidden>↗</span>
+        <ArrowUpRight size={11} className="inline-block" />
       </div>
     </figure>
   );
@@ -403,7 +404,7 @@ export function ShowcaseManager({ projects, items: initialItems }: { projects: H
           {pending ? "Saving…" : "Save showcase"}
         </Button>
         <a href="/" target="_blank" rel="noopener noreferrer" className="text-[13px] underline-offset-4 hover:underline">
-          View homepage ↗
+          View homepage <ArrowUpRight size={11} className="inline-block" />
         </a>
         <span className="text-[13px]" role="status" aria-live="polite">
           {message ? (

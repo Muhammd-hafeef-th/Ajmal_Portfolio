@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/site/icons";
 
 export default function NotFound() {
   return (
@@ -11,7 +12,7 @@ export default function NotFound() {
         <h1 className="display mt-4 text-[18vw] md:text-[10.4vw]">Not found.</h1>
       </div>
       <Link href="/projects" className="link-static w-fit text-[14px]">
-        View projects ↗
+        View projects <ArrowUpRight size={11} className="inline-block" />
       </Link>
     </main>
   );

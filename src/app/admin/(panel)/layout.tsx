@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/site/icons";
 import { requireAdminPage } from "@/lib/auth-guard";
 import { logout } from "@/actions/auth";
 import { AdminNav } from "@/components/admin/admin-nav";
@@ -14,7 +15,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
           </Link>
           <div className="flex items-center gap-5 text-[13px]">
             <a href="/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-              View site ↗
+              View site <ArrowUpRight size={11} className="inline-block" />
             </a>
             <form action={logout}>
               <button type="submit" className="text-mute hover:text-ink" title={session.user?.email ?? undefined}>

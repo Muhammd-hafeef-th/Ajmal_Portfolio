@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LabelRow } from "@/components/site/bits";
+import { ArrowUpRight } from "@/components/site/icons";
 import { getProfile } from "@/lib/data";
 import { displayUrl, telHref, whatsappHref } from "@/lib/format";
 
@@ -55,7 +56,7 @@ export default async function ContactPage() {
                   </span>
                 </span>
                 <span aria-hidden className="text-[15px] text-mute transition-colors group-hover:text-ink md:text-[14px]">
-                  ↗
+                  <ArrowUpRight size={12} />
                 </span>
               </a>
             </li>

@@ -1,6 +1,7 @@
 import type { Profile, Settings } from "@/lib/types";
 import { telHref, whatsappHref } from "@/lib/format";
 import { BackToTop, HideOn } from "./footer-client";
+import { ArrowUpRight } from "./icons";
 
 type Row = { label: string; value: string; href: string; external?: boolean };
 
@@ -40,7 +41,7 @@ export function Footer({ profile, settings }: { profile: Profile; settings: Sett
                       </span>
                     </span>
                     <span aria-hidden className="text-[15px] text-mute">
-                      ↗
+                      <ArrowUpRight size={12} />
                     </span>
                   </a>
                 </li>
@@ -54,7 +55,7 @@ export function Footer({ profile, settings }: { profile: Profile; settings: Sett
                   <a href={s.href} {...ext} className="flex min-h-11 items-center justify-between text-[15px]">
                     {s.label}
                     <span aria-hidden className="text-mute">
-                      ↗
+                      <ArrowUpRight size={12} />
                     </span>
                   </a>
                 </li>

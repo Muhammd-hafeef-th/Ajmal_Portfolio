@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/site/icons";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -182,7 +183,7 @@ export function ProjectForm({ project, categories }: { project: Project | null; 
             target="_blank"
             className="px-1 py-2 text-[13px] underline-offset-4 hover:underline"
           >
-            Preview ↗
+            Preview <ArrowUpRight size={11} className="inline-block" />
           </Link>
         )}
         {(!project || status === "draft") && (

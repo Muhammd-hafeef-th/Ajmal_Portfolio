@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ArrowUpRight } from "@/components/site/icons";
 import { useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -105,7 +106,7 @@ export function HeroForm({ initial }: { initial: HeroTextInput }) {
           {pending ? "Saving…" : "Save opening"}
         </Button>
         <a href="/" target="_blank" rel="noopener noreferrer" className="text-[13px] underline-offset-4 hover:underline">
-          View homepage ↗
+          View homepage <ArrowUpRight size={11} className="inline-block" />
         </a>
         <span className="text-[13px]" role="status" aria-live="polite">
           {message ? (

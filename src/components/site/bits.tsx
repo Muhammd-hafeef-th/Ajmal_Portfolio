@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowUpRight } from "./icons";
 
 /**
  * The small two-sided caption row used throughout the reference
@@ -37,7 +38,7 @@ export function ArrowLink({
     <>
       <span className="link">{children}</span>
       <span aria-hidden className="ml-1 inline-block transition-transform duration-500 ease-calm group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-        ↗
+        <ArrowUpRight size={11} />
       </span>
     </>
   );

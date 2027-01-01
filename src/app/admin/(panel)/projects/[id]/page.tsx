@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/site/icons";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/admin/page-title";
 import { ProjectForm } from "@/components/admin/project-form";
@@ -24,7 +25,7 @@ export default async function EditProjectPage({ params, searchParams }: PageProp
           actions={
             project.status === "published" ? (
               <a href={`/projects/${project.slug}`} target="_blank" rel="noopener noreferrer" className="text-[13px] hover:underline">
-                View on website ↗
+                View on website <ArrowUpRight size={11} className="inline-block" />
               </a>
             ) : undefined
           }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ArrowUpRight } from "@/components/site/icons";
 import { Img } from "@/components/ui/img";
 import { uploadFile } from "@/lib/upload-client";
 import type { Asset } from "@/lib/types";
@@ -122,7 +123,7 @@ export function PdfField({
       <div className="flex flex-wrap items-center gap-3">
         {value ? (
           <a href={value.url} target="_blank" rel="noopener noreferrer" className="text-[14px] underline underline-offset-4">
-            View current CV ↗
+            View current CV <ArrowUpRight size={11} className="inline-block" />
           </a>
         ) : (
           <span className="text-[14px] text-mute">No CV uploaded</span>
