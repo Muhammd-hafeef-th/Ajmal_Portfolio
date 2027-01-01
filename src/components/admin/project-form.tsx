@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/site/icons";
-import { useRouter } from "next/navigation";
+import { useAdminRouter as useRouter } from "./nav-progress";
 import { useState, useTransition } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

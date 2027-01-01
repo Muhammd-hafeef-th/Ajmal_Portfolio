@@ -3,11 +3,13 @@ import { ArrowUpRight } from "@/components/site/icons";
 import { requireAdminPage } from "@/lib/auth-guard";
 import { logout } from "@/actions/auth";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { NavProgress } from "@/components/admin/nav-progress";
 
 export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
   const session = await requireAdminPage();
   return (
     <div className="flex min-h-svh flex-col">
+      <NavProgress />
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 pt-5 md:px-10">
           <Link href="/admin" className="text-[13px] font-medium tracking-[0.12em]">

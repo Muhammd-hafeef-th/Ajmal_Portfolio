@@ -156,4 +156,42 @@ export const tests = [
       await close();
     },
   ],
+  [
+    "a slow admin page shows the top progress bar, ignores repeat clicks, then hides it",
+    async (ctx) => {
+      const { page, close, errors } = await open(ctx);
+      await login(ctx, page);
+      await page.goto(`${ctx.BASE}/admin`);
+      let slowFetches = 0;
+      // Hold back the page data for the projects page (and its prefetch) for a moment.
+      await page.route(/\/admin\/projects(\?.*)?$/, async (route) => {
+        if (route.request().headers()["rsc"]) {
+          slowFetches++;
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+        await route.continue().catch(() => {});
+      });
+      const bar = page.locator("[data-nav-progress] > div");
+      const opacity = () => bar.evaluate((el) => Number(getComputedStyle(el).opacity));
+      equal(await opacity(), 0, "hidden at rest");
+      const link = page.getByRole("navigation").getByRole("link", { name: "Projects", exact: true });
+      await link.click();
+      await page.waitForTimeout(400);
+      assert((await opacity()) > 0.5, "bar visible while the page loads");
+      assert(new URL(page.url()).pathname === "/admin", "current page stays until the next is ready");
+      const before = slowFetches;
+      await link.click();
+      await link.click();
+      await page.waitForURL(/\/admin\/projects$/);
+      await page.waitForFunction(() => Number(getComputedStyle(document.querySelector("[data-nav-progress] > div")).opacity) === 0, null, { timeout: 3000 });
+      assert(slowFetches === before, "repeat clicks on the pending link start no new request");
+      // Back: the bar never sticks.
+      await page.unroute(/\/admin\/projects(\?.*)?$/);
+      await page.goBack();
+      await page.waitForURL(/\/admin$/);
+      await page.waitForFunction(() => Number(getComputedStyle(document.querySelector("[data-nav-progress] > div")).opacity) === 0, null, { timeout: 3000 });
+      equal(errors.length, 0, errors.join("\n"));
+      await close();
+    },
+  ],
 ];

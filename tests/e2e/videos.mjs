@@ -88,9 +88,9 @@ export const tests = [
       await page.goto(ctx.BASE);
       equal(await page.locator("#films").count(), 0, "film section");
       equal(await page.getByText("Spaces in Motion").count(), 0, "heading");
-      // About follows the project section directly, as before.
-      const next = await page.evaluate(() => document.querySelector("#work")?.nextElementSibling?.getAttribute("aria-labelledby"));
-      equal(next, "about", "section after the work");
+      // About sits directly above the project section, nothing in between.
+      const prev = await page.evaluate(() => document.querySelector("#work")?.previousElementSibling?.getAttribute("aria-labelledby"));
+      equal(prev, "about", "section before the work");
       equal(errors.length, 0, errors.join("\n"));
       await close();
     },
